@@ -16,6 +16,7 @@ use super::liveranges::SpillWeight;
 use crate::cfg::{CFGInfo, CFGInfoCtx};
 use crate::index::ContainerComparator;
 use crate::indexset::IndexSet;
+use crate::regalloc3::Regalloc3Ctx;
 use crate::Vec2;
 use crate::{
     define_index, Allocation, Block, Bump, Edit, Function, FxHashMap, FxHashSet, MachineEnv,
@@ -568,6 +569,8 @@ pub struct Ctx {
     pub(crate) scratch_workqueue_set: FxHashSet<Block>,
 
     pub(crate) scratch_bump: UnsafeSendSync<Bump>,
+
+    pub(crate) ra3_ctx: Regalloc3Ctx,
 }
 
 const _ASSERT_SEND_SYNC: () = {
@@ -600,6 +603,7 @@ impl Default for Ctx {
             scratch_bump: unsafe { UnsafeSendSync::new(Default::default()) },
             vregs: unsafe { UnsafeSendSync::new(Default::default()) },
 
+            ra3_ctx: Default::default(),
             cfginfo: Default::default(),
             cfginfo_ctx: Default::default(),
             liveins: Default::default(),

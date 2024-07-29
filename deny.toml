@@ -19,6 +19,7 @@ allow = [
     "MIT",
     "Unicode-DFS-2016",
     "Unicode-3.0",
+    "Zlib",
 ]
 
 # https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
@@ -26,3 +27,8 @@ allow = [
 multiple-versions = "deny"
 wildcards = "allow"
 deny = []
+# regalloc3 and brie-tree use different versions from regalloc2 and bumpalo.
+skip = [
+    { name = "hashbrown", version = "0.15" },
+    { name = "allocator-api2", version = "0.3" },
+]
